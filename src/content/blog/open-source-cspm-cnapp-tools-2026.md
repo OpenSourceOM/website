@@ -2,7 +2,7 @@
 title: "Open Source CSPM and CNAPP Tools in 2026: What Exists Today"
 description: "Survey of open source CSPM, self-hosted CNAPP alternatives, and graph-native cloud security tools in 2026 — plus how to evaluate self-hosted options for your team."
 pubDate: 2026-08-24
-updatedDate: 2026-10-14
+updatedDate: 2026-12-02
 author: OpenSourceOM Team
 tags:
   - open source CSPM
@@ -82,7 +82,7 @@ The differentiator for **self-hosted CNAPP**-like experiences is the **security 
 | Attack path analysis | Mature | Emerging in OSS |
 | Custom connectors | Vendor roadmap | You build or contribute |
 
-Choose proprietary when speed and breadth beat control. Choose **open source cloud security tools** when auditability, residency, or cost predictability dominate.
+Choose proprietary when speed and breadth beat control. Choose **open source cloud security tools** when auditability, residency, or cost predictability dominate. The Wiz-specific version of this table is [Wiz vs OpenSourceOM](/blog/wiz-vs-opensourceom/).
 
 ## How to evaluate open source CSPM / CNAPP options
 
@@ -148,4 +148,4 @@ Even then, **open source CSPM** scanners can supplement vendor tools for second 
 
 ---
 
-**Related:** [Prowler vs OpenSourceOM](/prowler-alternative/) · [Self-hosted CNAPP, Cartography, and BloodHound](/self-hosted-cnapp/) · [CSPM vs CNAPP](/blog/cspm-vs-cnapp-whats-the-difference/) · [Attack path analysis](/blog/attack-path-analysis-cloud-security/)
+**Related:** [Wiz vs OpenSourceOM](/blog/wiz-vs-opensourceom/) · [Prowler vs OpenSourceOM](/prowler-alternative/) · [Self-hosted CNAPP, Cartography, and BloodHound](/self-hosted-cnapp/) · [CSPM vs CNAPP](/blog/cspm-vs-cnapp-whats-the-difference/) · [Attack path analysis](/blog/attack-path-analysis-cloud-security/)
