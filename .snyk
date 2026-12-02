@@ -52,6 +52,160 @@ ignore:
           @vercel/cli-config, which only reads local CLI config and has no
           array fields.
         expires: 2027-01-05T00:00:00.000Z
+  SNYK-JS-TAR-23314539:
+    - '*':
+        reason: >-
+          @mapbox/node-pre-gyp@2.0.3 (via @astrojs/vercel > @vercel/nft) calls
+          tar.extract() as a Node stream and requires tar ^7. tar 8 removes
+          that API, so the patched line cannot be installed. The override pins
+          tar 7.5.24, the newest 7.x. This site does not extract
+          request-supplied archives; node-pre-gyp only unpacks prebuilt native
+          binaries during install.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314541:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314544:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314548:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314552:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314556:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314559:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314562:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314568:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314571:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314575:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314577:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314581:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314582:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314585:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314589:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314592:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314595:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314599:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314602:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314605:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314608:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314611:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314614:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
+  SNYK-JS-TAR-23314617:
+    - '*':
+        reason: >-
+          Same tar 7 constraint as SNYK-JS-TAR-23314539. Fixed only in tar 8,
+          which @mapbox/node-pre-gyp cannot use. tar is pinned to 7.5.24.
+        expires: 2027-03-02T00:00:00.000Z
   'snyk:lic:npm:@vercel/analytics:MPL-2.0':
     - '*':
         reason: MPL-2.0 is compatible with Apache-2.0 for unmodified npm dependencies.
