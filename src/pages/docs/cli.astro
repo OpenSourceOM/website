@@ -92,6 +92,10 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
           <td>Evaluate one rule or the full catalog and upsert findings. A full run writes attack-path findings after the control rules.</td>
         </tr>
         <tr>
+          <td><code>om import prowler &lt;file.ocsf.json&gt;...</code></td>
+          <td>Rescore Prowler FAIL findings for S3 buckets, EC2 instances, IAM users, and IAM roles already stored by <code>om scan aws</code>. Other resources are counted and skipped.</td>
+        </tr>
+        <tr>
           <td><code>om paths list</code></td>
           <td>Print named query names.</td>
         </tr>
@@ -144,7 +148,8 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
   <p>
     <code>om rules run</code> prints a match count and does not print each finding. Read them
     with <code>GET /v1/findings</code> or the console. <code>om rules run</code> with an unknown
-    id exits with <code>unknown rule</code>.
+    id exits with <code>unknown rule</code>. <code>om import prowler</code> prints how many FAIL
+    findings attached, how many of those sit on a path to a datastore, and how many were skipped.
   </p>
   <p>
     <code>om enrich cve</code> prints
