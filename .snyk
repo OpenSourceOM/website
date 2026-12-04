@@ -7,6 +7,18 @@
 # snyk:lic:<ecosystem>:<package>:MPL-2.0
 version: v1.25.1
 ignore:
+  SNYK-JS-FFLATE-23401432:
+    - '*':
+        reason: >-
+          No patched fflate release exists (affected through 0.8.3, the latest
+          publish). The issue is in unzip and unzipSync: a crafted ZIP64
+          central-directory entry count blocks the event loop. The override
+          stays on 0.7.5 because satori calls inflateSync(data, outputBuffer),
+          which 0.8 removed, and 0.8.3 does not fix this issue. satori and
+          @shuding/opentype.js only inflate WOFF font tables. This site renders
+          OG images at build time from local TTF files and does not unzip
+          request-supplied archives.
+        expires: 2027-03-04T00:00:00.000Z
   SNYK-JS-PATHTOREGEXP-7925106:
     - '*':
         reason: >-
