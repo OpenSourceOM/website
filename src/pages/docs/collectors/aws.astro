@@ -20,6 +20,12 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
   <pre><code>{`export AWS_REGION=us-east-1
 ./om scan aws
 ./om rules run`}</code></pre>
+  <p>
+    A Prowler JSON-OCSF report can be rescored onto this inventory.
+    <code>om import prowler</code> attaches FAIL findings for S3 buckets, EC2 instances, IAM
+    users, and IAM roles that this scan already stored. See
+    <a href="/prowler-alternative/#import">Prowler vs OpenSourceOM</a>.
+  </p>
 
   <h2>Resources</h2>
   <div class="docs-table-wrap">
