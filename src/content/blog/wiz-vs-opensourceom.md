@@ -2,6 +2,7 @@
 title: "Wiz vs OpenSourceOM"
 description: "Wiz vs OpenSourceOM compares a commercial CNAPP with a self-hosted security graph: attack paths, coverage, residency, and which queue to run."
 pubDate: 2026-12-02
+updatedDate: 2026-12-04
 author: OpenSourceOM Team
 tags:
   - Wiz
