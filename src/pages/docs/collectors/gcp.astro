@@ -153,8 +153,8 @@ gcloud auth application-default login
     Listing those entries needs <code>logging.logEntries.list</code>. Logs Viewer
     (<code>roles/logging.viewer</code>) includes it. The collector does not call mutating APIs,
     does not request Data Access logs, and does not snapshot boot disks or read packages on the
-    instance. That inventory is Phase 4 on the
-    <a href="https://github.com/OpenSourceOM/core/blob/main/docs/ROADMAP.md">roadmap</a>, as a
-    separate opt-in scan.
+    instance. Package inventory is a separate opt-in scan: <code>om scan workload gcp</code>
+    reads Linux boot disks, and <code>om scan workload function gcp</code> reads Cloud Functions
+    source. The API scan stays read-only.
   </p>
 </DocsLayout>

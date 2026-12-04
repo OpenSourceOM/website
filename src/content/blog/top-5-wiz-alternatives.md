@@ -86,7 +86,7 @@ OpenSourceOM is the free alternative when the inventory cannot leave your networ
 
 The queue is a path, not a catalog. [`om paths list` prints six names](/docs/attack-paths/). The walk that sorts a weekly queue is `internet-to-datastore`. A CSPM rule starts from a base score. [Internet reachability adds 10, a path to a datastore adds 25, and admin access adds 5](/docs/prioritization/), capped at 100. The points are in the repository.
 
-Wiz's chain can include a code owner, a data classification, and a live connection from an eBPF sensor. OpenSourceOM's chain is six named walks over cloud and Kubernetes inventory, plus packages from Linux root volumes and boot images. An eBPF sensor, a code-owner map, object-level data classification, and Oracle Cloud are outside the core. Choosing it to stand in for those modules will disappoint you.
+Wiz's chain can include a code owner, a data classification, and a live connection from an eBPF sensor. OpenSourceOM's chain is six named walks over cloud and Kubernetes inventory, plus packages from Linux root volumes, boot images, container layers, function bundles, and shared filesystems. An eBPF sensor, a code-owner map, object-level data classification, and Oracle Cloud are outside the core. Choosing it to stand in for those modules will disappoint you.
 
 Coverage, residency, what each graph stores, and which queue to run are on [Wiz vs OpenSourceOM](/blog/wiz-vs-opensourceom/). Install is [Getting started](/docs/getting-started/): Docker Compose or Helm, then a read-only cloud scan.
 

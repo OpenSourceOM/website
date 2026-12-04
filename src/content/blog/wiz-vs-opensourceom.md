@@ -29,7 +29,8 @@ faq:
       Wiz's cloud inventory is agentless: it connects with cloud APIs. The Wiz
       Runtime Sensor is a separate eBPF agent for live connections and blocking.
       OpenSourceOM's cloud collectors are read-only API scans. It has no runtime
-      sensor. Workload package inventory copies Linux root volumes and boot images.
+      sensor. Workload package inventory reads Linux root volumes, boot images,
+      container layers, function bundles, and shared filesystems.
   - question: Can I self-host a Wiz-style attack path?
     answer: >-
       OpenSourceOM runs in your environment: Postgres, the API, the CLI, and the
@@ -54,7 +55,7 @@ People type **Wiz vs** and then another product name. The product on the other s
 | Question | Which chain of code, exposure, identity, data, and runtime is one issue? | Which CSPM finding sits on a path from the internet to a datastore? |
 | Graph | [Wiz Security Graph](https://www.wiz.io/blog/the-anatomy-of-a-toxic-combination-of-risk), operated as part of Google Cloud | Postgres you run. [Six named walks](/docs/attack-paths/). |
 | Score | A toxic combination: several risks collapsed into one issue | Base score, then [+10 internet, +25 path to a datastore, +5 admin](/docs/prioritization/), capped at 100 |
-| Collection | Agentless cloud APIs, plus an [eBPF runtime sensor](https://www.wiz.io/blog/runtime-signals-in-security-graph) for live connections | Read-only API collectors. `om scan workload` reads Linux root volumes and boot images. No runtime sensor. |
+| Collection | Agentless cloud APIs, plus an [eBPF runtime sensor](https://www.wiz.io/blog/runtime-signals-in-security-graph) for live connections | Read-only API collectors. `om scan workload` reads Linux root volumes, boot images, container layers, function bundles, and shared filesystems. No runtime sensor. |
 | Clouds | AWS, Google Cloud, Azure, and Oracle Cloud, per [Google's announcement](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/wiz-acquisition/) | AWS, Azure, GCP, and Kubernetes |
 | What else ships | Code ownership and fixes, data context, runtime detection and blocking | CSPM rules, blast radius, CVE enrichment from packages already inventoried, SIEM / Slack / Jira export |
 | Where it runs | Their platform. You connect accounts. | Your network. Apache-2.0. You operate the database. |
@@ -73,7 +74,7 @@ OpenSourceOM is the open-source alternative when the score has to be computed in
 
 A CSPM rule starts from a base score. [Internet reachability adds 10, a path to a datastore adds 25, and admin access adds 5](/docs/prioritization/), capped at 100. A public bucket on a path to data outranks the same rule on an isolated bucket. The points are in the repository.
 
-Phase 3 has shipped: rules, blast radius, Kubernetes, exports, and cloud audit context on a path. `om scan workload` inventories Linux root volumes and boot images so `om enrich cve` can match packages. Container layers, function bundles, and shared filesystems are still open. Secret and malware findings on that storage are Phase 5 and are not in the tree. Reading object bodies to classify customer data is [outside the open-source core](/docs/open-source/), with SAML, multi-tenant RBAC, and insider-threat analysis.
+Phase 3 has shipped: rules, blast radius, Kubernetes, exports, and cloud audit context on a path. Phase 4's ordered path has shipped: `om scan workload` inventories Linux root volumes, boot images, container layers, function bundles, and shared filesystems so `om enrich cve` can match packages. Secret and malware findings on that storage are Phase 5 and are not in the tree. Reading object bodies to classify customer data is [outside the open-source core](/docs/open-source/), with SAML, multi-tenant RBAC, and insider-threat analysis.
 
 The CSPM catalog is smaller than a commercial CNAPP. A compliance workbook with hundreds of framework mappings is a different tool — [Prowler](/prowler-alternative/) if you want that catalog in open source.
 
@@ -85,7 +86,7 @@ Wiz is the right platform when the issue has to include a code owner, a data cla
 
 OpenSourceOM is the alternative when the inventory cannot leave your network, or when a risk grade you cannot recompute is the objection. You run Postgres, the API, the CLI, and the console. The [install](/docs/getting-started/) is Docker Compose or Helm, then a read-only cloud scan. Nobody staffs a SOC for you.
 
-The gap to be honest about: Wiz's chain can include a runtime connection and a repo. OpenSourceOM's chain is six named walks over cloud and Kubernetes inventory, plus packages from root volumes and boot images. An eBPF sensor, a code-owner map, and object-level data classification are not in the core. Choosing OpenSourceOM to stand in for those modules will disappoint you. There is also no paid SKU to upgrade into today.
+The gap to be honest about: Wiz's chain can include a runtime connection and a repo. OpenSourceOM's chain is six named walks over cloud and Kubernetes inventory, plus packages from root volumes, boot images, container layers, function bundles, and shared filesystems. An eBPF sensor, a code-owner map, and object-level data classification are not in the core. Choosing OpenSourceOM to stand in for those modules will disappoint you. There is also no paid SKU to upgrade into today.
 
 ## Wiz vs Orca, Prisma Cloud, and the other suites
 
