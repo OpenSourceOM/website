@@ -2,6 +2,7 @@
 title: "Top 5 Free and Commercial Wiz Alternatives"
 description: "Five Wiz alternatives, free and commercial: Orca, Cortex Cloud, Defender for Cloud, CrowdStrike, and the open-source graph in OpenSourceOM."
 pubDate: 2026-12-02
+updatedDate: 2026-12-04
 author: OpenSourceOM Team
 tags:
   - Wiz
