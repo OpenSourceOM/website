@@ -138,8 +138,10 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
     <code>internet:global</code> ends on it, with the same depth limit as
     <code>internet-to-datastore</code> (recursion stops before depth 8). The source finding is a
     <code>VIOLATES</code> edge whose target is that workload. Findings with
-    <code>finding_type: attack_path</code> are not sources, so the pass does not chain. Two
-    findings on the same workload produce two attack-path rows for the same datastore.
+    <code>finding_type</code> <code>attack_path</code> or <code>prowler</code> are not sources,
+    so the pass does not chain on its own output, and an imported Prowler FAIL does not become
+    another attack-path row. Two other findings on the same workload produce two attack-path
+    rows for the same datastore.
   </p>
   <p>
     The workload reaches a datastore in either of two hops. A <code>CAN_ACCESS</code> edge from
