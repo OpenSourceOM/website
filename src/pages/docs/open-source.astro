@@ -16,7 +16,7 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
     {
       question: 'What is outside the open-source core?',
       answer:
-        'Insider-threat analysis, SAML and SSO, multi-tenant RBAC, audit logs of who used the console, and classification of object bodies and database rows are planned outside the open-source core. Attack paths, CSPM, collectors, workload package inventory, and the self-hosted API stay in core.',
+        'Insider-threat analysis, SAML and SSO, multi-tenant RBAC, audit logs of who used the console, and classification of object bodies and database rows are planned outside the open-source core. Attack paths, CSPM, collectors, workload package inventory, secret findings on that storage, and the self-hosted API stay in core.',
     },
   ]}
   related={[
@@ -122,7 +122,8 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
     datastores, attack-path findings, and cloud audit context from CloudTrail, Activity Log,
     and Admin Activity logs. Phase 4's ordered path has shipped: package inventory from Linux
     root volumes, boot images, container layers, function bundles, and shared filesystems.
-    Phase 5 is open: secret and malware findings on that storage. How to run what has shipped is covered from
+    That scan also records a secret finding (kind and path only) on the same storage. Malware
+    findings on that storage stay open. How to run what has shipped is covered from
     <a href="/docs/getting-started/">Getting started</a> through
     <a href="/docs/collectors/plugins/">Plugins</a>. Commercial offerings are
     <strong>not available yet</strong> — there is no pricing, sales contact, or enterprise SKU

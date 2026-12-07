@@ -146,7 +146,8 @@ az login
     <code>Microsoft.Storage/storageAccounts/blobServices/containers/read</code>. The collector
     does not call mutating APIs, and it does not snapshot OS disks or read packages on the VM.
     Package inventory is a separate opt-in scan: <code>om scan workload azure</code> reads Linux
-    OS disks, and <code>om scan workload function azure</code> reads function bundles. The API
+    OS disks, and <code>om scan workload function azure</code> reads function bundles. That scan
+    also records a secret finding (kind and path only) on the storage it opens. The API
     scan stays read-only.
   </p>
 </DocsLayout>

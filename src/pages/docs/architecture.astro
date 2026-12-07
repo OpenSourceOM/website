@@ -37,8 +37,8 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
     the plugin SDK, the embedded rule pack, a Helm chart, and cloud audit context from
     CloudTrail, Activity Log, and Admin Activity logs, on top of the Phase 2 feature set.
     Phase 4 has shipped: package identifiers from Linux root volumes, boot images, container
-    layers, function bundles, and shared filesystems. Phase 5, secret and malware findings on
-    that same storage, is open.
+    layers, function bundles, and shared filesystems. That scan also records a secret finding
+    (kind and path only) on the same storage. Malware findings stay open.
   </p>
   <pre><code>{`Cloud / Kubernetes APIs
         │
@@ -127,8 +127,10 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
     outside the open source core, as is classification of object bodies and database rows.
     See <a href="/docs/open-source/">Open source scope</a>.
     <code>om scan workload</code> writes <code>packages</code> from Linux root volumes, boot
-    images, container layers, function bundles, and shared filesystems. Phase 5 will add secret
-    and malware findings on that storage, recording the kind and the path.
+    images, container layers, function bundles, and shared filesystems. The same read records a
+    secret finding for a private key, AWS access key, GCP service account, or Azure storage key.
+    The finding stores the kind and the path. The secret value is not stored. Malware signatures
+    on that storage are still open.
     <code>om scan aws</code>, <code>om scan azure</code>, and <code>om scan gcp</code> stay
     read-only API scans.
     Recursive path SQL is capped. Azure and GCP <code>REACHABLE</code> edges still ignore
