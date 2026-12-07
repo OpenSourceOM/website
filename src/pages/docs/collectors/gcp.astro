@@ -155,6 +155,7 @@ gcloud auth application-default login
     does not request Data Access logs, and does not snapshot boot disks or read packages on the
     instance. Package inventory is a separate opt-in scan: <code>om scan workload gcp</code>
     reads Linux boot disks, and <code>om scan workload function gcp</code> reads Cloud Functions
-    source. The API scan stays read-only.
+    source. That scan also records a secret finding (kind and path only) on the storage it
+    opens. The API scan stays read-only.
   </p>
 </DocsLayout>

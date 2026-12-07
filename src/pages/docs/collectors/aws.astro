@@ -105,7 +105,8 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
     The collector does not inventory Lambda, EKS, VPCs, or IAM groups, and it does not snapshot
     EBS volumes or read packages on disk. Package inventory is a separate opt-in scan:
     <code>om scan workload aws</code> reads Linux root volumes, and
-    <code>om scan workload function aws</code> reads Lambda deployment packages. The API scan
+    <code>om scan workload function aws</code> reads Lambda deployment packages. That scan also
+    records a secret finding (kind and path only) on the storage it opens. The API scan
     stays read-only. RDS and Aurora instances are
     datastores, and their tags supply <code>sensitivity</code> the same way a bucket tag does.
     Buckets are listed

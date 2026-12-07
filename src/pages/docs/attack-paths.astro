@@ -140,8 +140,9 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
     <code>VIOLATES</code> edge whose target is that workload. Findings with
     <code>finding_type</code> <code>attack_path</code> or <code>prowler</code> are not sources,
     so the pass does not chain on its own output, and an imported Prowler FAIL does not become
-    another attack-path row. Two other findings on the same workload produce two attack-path
-    rows for the same datastore.
+    another attack-path row. A <code>secret</code> finding from <code>om scan workload</code> is
+    a source the same way a CVE is. Two other findings on the same workload produce two
+    attack-path rows for the same datastore.
   </p>
   <p>
     The workload reaches a datastore in either of two hops. A <code>CAN_ACCESS</code> edge from
@@ -174,8 +175,9 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
   </p>
   <p>
     Re-running the rule deletes an attack-path finding whose hop or source finding is gone.
-    Other rules’ findings stay. <code>om enrich cve</code> does not write attack-path rows. Run
-    rules again after enrichment so a new CVE is paired with the datastore.
+    Other rules’ findings stay. <code>om enrich cve</code> and <code>om scan workload</code> do
+    not write attack-path rows. Run rules again after enrichment or a workload scan so a new CVE
+    or secret finding is paired with the datastore.
     <code>GET /v1/findings</code> returns <code>path</code> on the row. The console prints those
     ids on the card. SIEM export includes the same list.
   </p>

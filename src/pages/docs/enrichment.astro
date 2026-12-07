@@ -45,7 +45,9 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
     A plugin can set <code>packages</code> directly. See
     <a href="/docs/collectors/plugins/">Plugins</a>.
     <code>om scan workload</code> fills <code>packages</code> from Linux root volumes, boot images,
-    container layers, function bundles, and shared filesystems. Enrichment stays a matcher.
+    container layers, function bundles, and shared filesystems. The same read records a secret
+    finding (kind and path only) when it finds a private key or cloud credential. Enrichment stays
+    a matcher and does not read that finding.
     See the <a href="https://github.com/OpenSourceOM/core/blob/main/docs/ROADMAP.md">roadmap</a>.
   </p>
 
