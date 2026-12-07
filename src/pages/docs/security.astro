@@ -71,6 +71,11 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
     you review any other code that holds cloud credentials.
   </p>
   <p>
+    <code>om scan workload</code> reads files on storage it already opened. A secret finding
+    stores the kind and the path. The matched bytes are discarded and are not written to the
+    graph, logs, or exports.
+  </p>
+  <p>
     <code>POST /v1/export/slack</code> reads the webhook from the JSON body
     (<code>{`{"webhook":"..."}`}</code>) and rejects a <code>webhook</code> query parameter so
     the URL is less likely to land in access logs. The body is still a credential. Prefer

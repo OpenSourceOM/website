@@ -154,8 +154,11 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
     Filestore from a worker that can already mount them. Each writes CPE 2.3 names and package
     URLs onto <code>packages</code>. <code>om enrich cve</code> matches those identifiers. A plugin
     can still set <code>packages</code> directly. Windows, LVM, and disks other than the root
-    volume are skipped. The API scans on this page stay read-only. Phase 5 records a secret or
-    malware finding from storage that scan already opened, storing the kind and the path. See the
+    volume are skipped. A skip that happens before the bytes are read leaves secret findings
+    already stored for that source. The API scans on this page stay read-only. The same read
+    records a finding for a private key, AWS access key, GCP service account, or Azure storage
+    key. The finding stores the kind and the path. The secret value is not stored. Malware
+    signatures on that storage stay open. See the
     <a href="https://github.com/OpenSourceOM/core/blob/main/docs/ROADMAP.md">roadmap</a>.
   </p>
 </DocsLayout>

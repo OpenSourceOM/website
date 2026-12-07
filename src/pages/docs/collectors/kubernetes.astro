@@ -28,7 +28,8 @@ export K8S_NAMESPACE=payments
     workloads. Each pod stores <code>images</code>: the sorted, unique image refs from its init
     containers and app containers. Ephemeral containers are omitted. An empty image list is not
     written. This scan does not pull the refs. <code>om scan workload container</code> reads
-    those layers and writes <code>packages</code> on the pod.
+    those layers, writes <code>packages</code> on the pod, and records a secret finding (kind
+    and path only) when it finds a private key or cloud credential.
   </p>
 
   <h2>Mapping</h2>
