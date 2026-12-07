@@ -17,7 +17,7 @@ const faq = [
   {
     question: 'Can OpenSourceOM import a Prowler report?',
     answer:
-      'No. Scans use the OpenSourceOM collectors. A Prowler report is not an input. The two tools can run side by side: Prowler for the control catalog, OpenSourceOM for the path score.',
+      'Yes, for AWS FAIL findings that match a resource already in the graph. om import prowler reads a Prowler JSON-OCSF file and rescores S3 buckets, EC2 instances, IAM users, and IAM roles. PASS, MANUAL, and every other resource type are counted and skipped. Prowler remains the scanner.',
   },
   {
     question: 'Which tool has more compliance checks?',
@@ -154,10 +154,27 @@ const jsonLd = [
           have to write in Cypher belongs in Prowler App or
           <a href="/self-hosted-cnapp/">Cartography</a>.
         </p>
+        <h2 id="import">Import a Prowler report</h2>
         <p>
-          Scans use the OpenSourceOM collectors. A Prowler report is not an input. You operate
-          Postgres, the API, the CLI, and the console. Runtime agents, SAML, and multi-tenant RBAC
-          sit <a href="/docs/open-source/">outside the open-source core</a>.
+          Prowler stays the scanner. <code>om import prowler</code> reads a JSON-OCSF file and
+          rescores FAIL findings that match a resource <code>om scan aws</code> already stored.
+        </p>
+        <pre><code>{`om scan aws
+prowler aws --status FAIL --output-formats json-ocsf
+om import prowler output/*.ocsf.json`}</code></pre>
+        <p>
+          S3 buckets, EC2 instances, IAM users, and IAM roles attach. The score starts from the
+          Prowler severity (Critical 70, High 50, Medium 40, Low 20, Informational 5), then adds
+          10 when the resource is reachable from the internet, 25 when it sits on a path to a
+          datastore, and 5 for admin access, capped at 100. A High finding on a path sorts above
+          an isolated Critical. PASS and MANUAL are counted and skipped. A FAIL for any other
+          resource is counted and skipped, and no inventory node is created for it. The file
+          replaces Prowler findings for every AWS account it mentions. A file that does not parse
+          writes nothing.
+        </p>
+        <p>
+          You operate Postgres, the API, the CLI, and the console. Runtime agents, SAML, and
+          multi-tenant RBAC sit <a href="/docs/open-source/">outside the open-source core</a>.
         </p>
 
         <h2 id="which-to-run">Which to run</h2>
@@ -168,10 +185,14 @@ const jsonLd = [
             Which cloud finding sits on a path from the internet to data, on a host you operate:
             <a href="/docs/getting-started/">OpenSourceOM</a>.
           </li>
+          <li>
+            The Prowler FAIL list, ranked by that path: keep Prowler, run <code>om scan aws</code>,
+            then <code>om import prowler</code>.
+          </li>
         </ul>
         <p>
           They can run beside each other. Prowler keeps the framework mapping. OpenSourceOM keeps
-          the ranked queue.
+          the ranked queue, including the Prowler FAILs it was able to attach.
         </p>
         <p>
           Cartography and BloodHound answer different questions again. That three-tool map is the
