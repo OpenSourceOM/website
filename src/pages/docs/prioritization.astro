@@ -78,9 +78,12 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
   </p>
   <p>
     CVE enrichment does not use this table. It stores the NVD-normalized score unchanged, so a
-    critical CVE on a private workload ranks the same as the same CVE on an exposed one. Use
-    CSPM rules, or the path queries, when the question is whether an outsider can reach the
-    resource. See <a href="/docs/enrichment/">CVE enrichment</a>.
+    critical CVE on a private workload ranks the same as the same CVE on an exposed one. A
+    secret finding from <code>om scan workload</code> is the same: a private key or a GCP
+    service account is critical (95), and an AWS access key or an Azure storage key is high
+    (75). Graph-context bonuses are not added. Use CSPM rules, or the path queries, when the
+    question is whether an outsider can reach the resource. See
+    <a href="/docs/enrichment/">CVE enrichment</a>.
   </p>
 
   <h2>Severity bands</h2>

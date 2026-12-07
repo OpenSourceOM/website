@@ -55,7 +55,7 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
         </tr>
         <tr>
           <td><code>Finding</code></td>
-          <td>CSPM, CVE, exposure, or attack-path result. <code>finding_type</code> is <code>cspm</code>, <code>cve</code>, <code>exposure</code>, or <code>attack_path</code>.</td>
+          <td>CSPM, CVE, exposure, secret, Prowler, or attack-path result. <code>finding_type</code> is <code>cspm</code>, <code>cve</code>, <code>exposure</code>, <code>secret</code>, <code>prowler</code>, or <code>attack_path</code>.</td>
         </tr>
         <tr>
           <td><code>Control</code></td>
@@ -128,7 +128,7 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
         </tr>
         <tr>
           <td>Finding</td>
-          <td><code>{'finding:{rule-id}:{resource-node-id}'}</code>. An attack-path finding is <code>{'finding:attack-path:{source-finding-id}:{datastore-id}'}</code>.</td>
+          <td><code>{'finding:{rule-id}:{resource-node-id}'}</code>. An attack-path finding is <code>{'finding:attack-path:{source-finding-id}:{datastore-id}'}</code>. A secret finding is <code>{'finding:secret:{workload-id}:{hash}'}</code>.</td>
         </tr>
         <tr>
           <td>Edge</td>
@@ -160,6 +160,7 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
     <li><code>mfa</code>, <code>unused_access_keys</code> — IAM user pack rules</li>
     <li><code>public_ip</code>, <code>imdsv2</code> — workload exposure and metadata rules</li>
     <li><code>packages</code>, <code>image</code>, <code>images</code> — workload inventory that <code>om enrich cve</code> matches. Rules do not read these keys. See <a href="/docs/enrichment/">CVE enrichment</a>.</li>
+    <li>On a secret finding, <code>secret_kind</code> is <code>private_key</code>, <code>aws_access_key</code>, <code>gcp_service_account</code>, or <code>azure_storage_key</code>. <code>path</code> is the file path. <code>secret_source</code> is the read (<code>volume</code>, <code>image</code>, <code>function</code>, <code>container:&lt;image&gt;</code>, or <code>filesystem:&lt;ref&gt;</code>). A private key or a GCP service account is critical, score 95. An AWS access key or an Azure storage key is high, score 75. The secret value is not a property. <code>om scan workload</code> writes these. Graph-context bonuses are not added. A later <code>om rules run</code> can rank the finding on an attack path.</li>
     <li><code>audit_events</code> — recent CloudTrail, Activity Log, or Admin Activity events on an identity or resource. Each item has <code>id</code>, <code>name</code>, <code>time</code>, <code>principal</code>, <code>resource</code>, <code>principal_node_id</code>, <code>resource_node_id</code>, and optional <code>source_ip</code> and <code>read_only</code>. <code>om scan aws</code>, <code>om scan azure</code>, and <code>om scan gcp</code> write at most five, newest first, and only when the resource is on an exposed path. A plugin may set the same list. Named path queries copy an event into <code>audits</code> when its resource node is on the path. Rules do not match this key.</li>
     <li><code>internet_reachable</code>, <code>path_to_datastore</code>, <code>admin_can_access</code> — graph match keys on YAML rules, computed at run time, not stored by collectors</li>
   </ul>

@@ -2,7 +2,7 @@
 title: "Open Source CSPM and CNAPP Tools in 2026: What Exists Today"
 description: "Survey of open source CSPM, self-hosted CNAPP alternatives, and graph-native cloud security tools in 2026 — plus how to evaluate self-hosted options for your team."
 pubDate: 2026-08-24
-updatedDate: 2026-12-04
+updatedDate: 2026-12-07
 author: OpenSourceOM Team
 tags:
   - open source CSPM
@@ -69,7 +69,7 @@ The differentiator for **self-hosted CNAPP**-like experiences is the **security 
 | Finding enrichment | CVEs and misconfigs on graph nodes |
 | Path queries | Prioritize by attack path, not severity |
 
-**[OpenSourceOM](/prowler-alternative/)** is that layer, self-hosted and Apache-2.0: collectors, a Postgres graph, and CSPM rules scored by path. [Prowler vs OpenSourceOM](/prowler-alternative/) is the Prowler alternative comparison. Cartography and BloodHound are on [self-hosted CNAPP](/self-hosted-cnapp/). Phase 3 has shipped. Phase 4 has shipped: package inventory from persistent workload storage. Phase 5 (secret and malware findings on that storage) is open — see the [roadmap on GitHub](https://github.com/OpenSourceOM/core/blob/main/docs/ROADMAP.md).
+**[OpenSourceOM](/prowler-alternative/)** is that layer, self-hosted and Apache-2.0: collectors, a Postgres graph, and CSPM rules scored by path. [Prowler vs OpenSourceOM](/prowler-alternative/) is the Prowler alternative comparison. Cartography and BloodHound are on [self-hosted CNAPP](/self-hosted-cnapp/). Phase 3 has shipped. Phase 4 has shipped: package inventory from persistent workload storage. That scan also records a secret finding (kind and path only) on the same storage. Malware findings on that storage stay open — see the [roadmap on GitHub](https://github.com/OpenSourceOM/core/blob/main/docs/ROADMAP.md).
 
 ## Proprietary CNAPP vs. open source stack
 
@@ -112,7 +112,7 @@ Promises vs. shipped features — especially for attack path and UI.
 
 ## Reference architecture: composable OSS cloud security
 
-Prowler and OpenSourceOM stay separate tools. OpenSourceOM does not ingest a Prowler report.
+Prowler stays the scanner. OpenSourceOM can import an AWS Prowler FAIL report onto inventory `om scan aws` already stored.
 
 ```
 ┌─────────────────┐     ┌──────────────────┐

@@ -122,6 +122,15 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
       </tbody>
     </table>
   </div>
+  <p>
+    Each <code>om scan workload</code> command also records a finding when it finds a private
+    key, an AWS access key, a GCP service account, or an Azure storage key on storage it already
+    opened. There is no separate command. The finding stores the kind and the path. The secret
+    value is not stored. A later read of the same source replaces those findings for that
+    workload. A skip that happens before the bytes are read leaves them in place. Run
+    <code>om rules run</code> after the scan so a secret on an internet-reachable workload can
+    be ranked on an attack path.
+  </p>
 
   <h2>Plugin arguments</h2>
   <p>

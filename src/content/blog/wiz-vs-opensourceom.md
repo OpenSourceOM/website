@@ -2,7 +2,7 @@
 title: "Wiz vs OpenSourceOM"
 description: "Wiz vs OpenSourceOM compares a commercial CNAPP with a self-hosted security graph: attack paths, coverage, residency, and which queue to run."
 pubDate: 2026-12-02
-updatedDate: 2026-12-04
+updatedDate: 2026-12-07
 author: OpenSourceOM Team
 tags:
   - Wiz
@@ -56,7 +56,7 @@ People type **Wiz vs** and then another product name. The product on the other s
 | Question | Which chain of code, exposure, identity, data, and runtime is one issue? | Which CSPM finding sits on a path from the internet to a datastore? |
 | Graph | [Wiz Security Graph](https://www.wiz.io/blog/the-anatomy-of-a-toxic-combination-of-risk), operated as part of Google Cloud | Postgres you run. [Six named walks](/docs/attack-paths/). |
 | Score | A toxic combination: several risks collapsed into one issue | Base score, then [+10 internet, +25 path to a datastore, +5 admin](/docs/prioritization/), capped at 100 |
-| Collection | Agentless cloud APIs, plus an [eBPF runtime sensor](https://www.wiz.io/blog/runtime-signals-in-security-graph) for live connections | Read-only API collectors. `om scan workload` reads Linux root volumes, boot images, container layers, function bundles, and shared filesystems. No runtime sensor. |
+| Collection | Agentless cloud APIs, plus an [eBPF runtime sensor](https://www.wiz.io/blog/runtime-signals-in-security-graph) for live connections | Read-only API collectors. `om scan workload` reads Linux root volumes, boot images, container layers, function bundles, and shared filesystems, and records a secret finding (kind and path only) on that storage. No runtime sensor. |
 | Clouds | AWS, Google Cloud, Azure, and Oracle Cloud, per [Google's announcement](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/wiz-acquisition/) | AWS, Azure, GCP, and Kubernetes |
 | What else ships | Code ownership and fixes, data context, runtime detection and blocking | CSPM rules, blast radius, CVE enrichment from packages already inventoried, SIEM / Slack / Jira export |
 | Where it runs | Their platform. You connect accounts. | Your network. Apache-2.0. You operate the database. |
@@ -75,7 +75,7 @@ OpenSourceOM is the open-source alternative when the score has to be computed in
 
 A CSPM rule starts from a base score. [Internet reachability adds 10, a path to a datastore adds 25, and admin access adds 5](/docs/prioritization/), capped at 100. A public bucket on a path to data outranks the same rule on an isolated bucket. The points are in the repository.
 
-Phase 3 has shipped: rules, blast radius, Kubernetes, exports, and cloud audit context on a path. Phase 4's ordered path has shipped: `om scan workload` inventories Linux root volumes, boot images, container layers, function bundles, and shared filesystems so `om enrich cve` can match packages. Secret and malware findings on that storage are Phase 5 and are not in the tree. Reading object bodies to classify customer data is [outside the open-source core](/docs/open-source/), with SAML, multi-tenant RBAC, and insider-threat analysis.
+Phase 3 has shipped: rules, blast radius, Kubernetes, exports, and cloud audit context on a path. Phase 4's ordered path has shipped: `om scan workload` inventories Linux root volumes, boot images, container layers, function bundles, and shared filesystems so `om enrich cve` can match packages. That scan also records a secret finding (kind and path only) on the same storage. Malware findings on that storage are still open. Reading object bodies to classify customer data is [outside the open-source core](/docs/open-source/), with SAML, multi-tenant RBAC, and insider-threat analysis.
 
 The CSPM catalog is smaller than a commercial CNAPP. A compliance workbook with hundreds of framework mappings is a different tool — [Prowler](/prowler-alternative/) if you want that catalog in open source.
 

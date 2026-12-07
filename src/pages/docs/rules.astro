@@ -36,7 +36,9 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
 ./om rules run cspm-public-datastore`}</code></pre>
   <p>
     <code>om scan demo</code> runs the full catalog after it loads the sample. Cloud scans do
-    not. Run rules yourself after <code>om scan aws</code> and the other collectors.
+    not. Run rules yourself after <code>om scan aws</code> and the other collectors. A workload
+    scan writes secret findings and does not run rules. Run the catalog again so a secret on an
+    internet-reachable workload can become an attack-path finding.
   </p>
 
   <h2>Built-in rules</h2>
