@@ -12,8 +12,8 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
   <p>
     The chart is published at <code>https://opensourceom.github.io/core</code>. Source is
     <code>deploy/helm/opensourceom</code> in the core repository. It installs the API Deployment
-    and, by default, a Postgres StatefulSet. Chart version and <code>appVersion</code> are
-    <code>0.7.0</code>. When bundled Postgres is enabled, an init container named
+    and, by default, a Postgres StatefulSet. Chart version is <code>0.7.1</code>.
+    <code>appVersion</code> is <code>0.7.0</code>. When bundled Postgres is enabled, an init container named
     <code>wait-db</code> runs <code>pg_isready</code> against
     <code>{'{{release}}-opensourceom-postgres'}</code>. A second init container runs
     <code>om migrate</code>. The main container runs <code>om serve</code>, which applies any
